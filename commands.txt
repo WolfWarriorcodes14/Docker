@@ -1,0 +1,88 @@
+1. docker pull
+syntax: docker pull [OPTIONS] IMAGE[:TAG|@DIGEST]
+docker pull ubuntu:  pulls the latest version of the image ubuntu
+docker pull ubuntu:20.04 Pulls version 20.04 of the image ubuntu
+docker pull --all-tags ubuntu: Pulls all version(tags) of the image ubuntu
+
+
+2. docker images 
+syntax: docker images[OPTIONS]
+docker images: List all images on the local host
+docker images -q List all available image ids
+
+
+3. docker ps
+syntax: docker ps[OPTIONS]
+List the running containers on the Docker host
+docker ps: List all running docker containers on the system 
+docker ps -a: List all containers
+
+
+4. docker create
+syntax: docker create [OPTIONS] IMAGE [COMMAND] [ARG..]
+Create a container in a stopped state (does not start it)
+docker create --name my-container nginx
+create a container where its name is my-container and image os nginx
+
+
+5. docker start [OPTIONS] CONTAINER [CONTAINER...]
+start a already created container that is not running
+docker start my-container: Start the specified container
+docker start abc113(id)
+docker start container1, container2, abc112...
+
+
+6. docker stop
+docker stop [OPTIONS] CONTAINER
+stop the container gracefully (if the proocess doesn't terminates by default it will be stopped in 10 sec)
+docker stop my-container
+docker stop -t 30 my-container
+docker stop container1, container2
+
+
+7. ps a 
+ps -A 
+ps x
+ps u 
+
+
+8. docker exec
+used to execute a command inside a runnning Docker container
+docker exec my-container ls /usr/src/app
+
+
+9. docker exec : -t
+docker exec -t my-container ls /app more organized
+
+
+10. docker exec : -i
+docker exec -i my-container cat/etc/hostname
+allows you to send input to the container through the standard input 
+commands that expect user input like vim, bash, sh or app that require input 
+
+
+11. docker exec -it - Opening a terminal inside the container 
+
+
+12. docker run 
+create and start a container from a specified image in a single step and we get stuck there if exited then the container also exits 
+docker run nginx: create and start a container using latest nginx image 
+docker run --name: cont1 ubuntu:20.04
+docker run -d nginx: (create and start a container in the background)
+
+
+13. docker run -it 
+docker run -it ubuntu/bin/bash // inside in the bash shell of the conntainer
+
+
+14. docker run -rm 
+docker run -rm ubuntu echo "this will self destruct"
+create run and the delete the container
+used for one off container such as testing
+docker run -it --rm ubuntu bash create run and delete the conntainer as the user exits the shell
+
+
+
+
+
+
